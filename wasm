@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WASIM &amp; NEHA ONLINE CENTRE - प्रोफेशनल उधार व काम डैशबोर्ड</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; }
+        body { background: #0b1120; color: #f8fafc; min-height: 100vh; padding: 18px; }
+
+        .container { max-width: 1020px; margin: 0 auto; }
+
+        /* Top Pro Dashboard Header */
+        .pro-header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 65%, #172554 100%);
+            border: 2px solid #38bdf8;
+            border-radius: 20px;
+            padding: 22px;
+            margin-bottom: 16px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .brand-badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.14);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .shop-top-title {
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+        .cursive-names {
+            font-family: 'Dancing Script', cursive !important;
+            font-size: 40px;
+            font-weight: 700;
+            color: #38bdf8;
+            line-height: 1.08;
+            margin: 2px 0;
+        }
+        .cursive-names span.amp { color: #f8fafc; font-size: 30px; margin: 0 4px; }
+        .brand-subtitle {
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        /* Page Tabs */
+        .page-switcher {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .page-tab-btn {
+            background: #1e293b;
+            color: #cbd5e1;
+            border: 2px solid #334155;
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .page-tab-btn:hover { border-color: #38bdf8; color: #fff; }
+        .page-tab-btn.active {
+            background: linear-gradient(90deg, #0284c7, #0369a1);
+            color: #ffffff;
+            border-color: #38bdf8;
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+        }
+
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+
+        /* Dashboard KPI Grid */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .stat-card {
+            background: #1e293b;
+            border: 1.5px solid #334155;
+            border-radius: 15px;
+            padding: 16px;
+        }
+        .stat-card span { font-size: 12px; color: #94a3b8; font-weight: 800; display: block; margin-bottom: 6px; }
+        .stat-card strong { font-size: 24px; font-weight: 900; }
+        .c-sky { color: #38bdf8; }
+        .c-red { color: #f87171; }
+        .c-green { color: #4ade80; }
+        .c-amber { color: #fbbf24; }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 11px 16px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-green { background: #22c55e; color: #fff; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.25); }
+        .btn-green:hover { background: #16a34a; }
+        .btn-blue { background: #0284c7; color: #fff; }
+        .btn-blue:hover { background: #0369a1; }
+        .btn-amber { background: #d97706; color: #fff; }
+        .btn-amber:hover { background: #b45309; }
+        .btn-red { background: #dc2626; color: #fff; }
+        .btn-red:hover { background: #b91c1c; }
+        .btn-outline { background: transparent; color: #e2e8f0; border: 1px solid #475569; }
+        .btn-outline:hover { background: #334155; }
+        .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 8px; }
+        .w-full { width: 100%; }
+
+        .card {
+            background: #1e293b;
+            border: 1.5px solid #334155;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+        .card h2 { font-size: 18px; font-weight: 900; color: #38bdf8; margin-bottom: 14px; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+        .full-col { grid-column: 1 / -1; }
+
+        .field { text-align: left; margin-bottom: 14px; }
+        .field label { display: block; font-size: 13px; color: #f1f5f9; margin-bottom: 6px; font-weight: 800; }
+        input, textarea, select {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 10px;
+            border: 1.5px solid #334155;
+            background: #0f172a;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            outline: none;
+        }
+        input:focus, textarea:focus, select:focus { border-color: #38bdf8; }
+        textarea { resize: vertical; min-height: 58px; }
+
+        .detail-input-box {
+            margin-top: 8px;
+            display: none;
+        }
+        .detail-input-box.show { display: block; }
+
+        .chips-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .chip-btn {
+            background: #0f172a;
+            color: #e2e8f0;
+            border: 1.5px solid #475569;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .chip-btn:hover { border-color: #38bdf8; }
+        .chip-btn.active {
+            background: #0284c7;
+            color: #ffffff;
+            border-color: #38bdf8;
+        }
+
+        .preview-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .preview-img {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1.5px solid #38bdf8;
+            background: #0f172a;
+            display: none;
+        }
+
+        .search-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .search-row input { max-width: 360px; }
+
+        .records-list { display: grid; gap: 14px; }
+        .record-item {
+            background: #0f172a;
+            border: 1.5px solid #334155;
+            border-radius: 14px;
+            padding: 16px;
+        }
+        .record-top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+        .record-left { display: flex; gap: 13px; align-items: flex-start; flex: 1 1 350px; }
+        .record-photo {
+            width: 84px;
+            height: 84px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1.5px solid #475569;
+            background: #1e293b;
+            flex-shrink: 0;
+        }
+        .no-photo {
+            width: 84px;
+            height: 84px;
+            border-radius: 10px;
+            border: 1px dashed #475569;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+            flex-shrink: 0;
+            padding: 4px;
+        }
+        .record-name { font-size: 18px; font-weight: 900; color: #fff; }
+        .record-meta { font-size: 12px; color: #cbd5e1; font-weight: 700; margin-top: 4px; line-height: 1.45; }
+
+        .items-box {
+            margin-top: 10px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+        .items-title {
+            font-size: 12px;
+            font-weight: 900;
+            color: #38bdf8;
+            margin-bottom: 6px;
+        }
+        .item-row {
+            padding: 8px 0;
+            border-top: 1px dashed #334155;
+            font-size: 14px;
+            color: #f8fafc;
+        }
+        .item-row:first-of-type { border-top: none; padding-top: 2px; }
+        .item-header-line {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .item-sub {
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-top: 4px;
+            font-weight: 700;
+        }
+        .item-time { font-size: 11px; color: #94a3b8; font-weight: 600; }
+
+        /* Bold Big Rupee Mark Badge */
+        .money-mark {
+            display: inline-block;
+            background: rgba(74, 222, 128, 0.16);
+            color: #4ade80;
+            border: 1.5px solid rgba(74, 222, 128, 0.5);
+            border-radius: 8px;
+            padding: 3px 10px;
+            font-weight: 900;
+            font-size: 16px;
+            letter-spacing: 0.3px;
+        }
+
+        .amounts { text-align: right; min-width: 210px; }
+        .amounts div { font-size: 13px; color: #e2e8f0; font-weight: 700; margin-bottom: 4px; }
+        .big-total-num { font-size: 17px; font-weight: 900; color: #ffffff; }
+        .due-badge {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 900;
+            background: rgba(248, 113, 113, 0.18);
+            color: #fca5a5;
+            border: 1.5px solid rgba(248, 113, 113, 0.55);
+        }
+        .paid-badge {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 900;
+            background: rgba(74, 222, 128, 0.16);
+            color: #86efac;
+            border: 1.5px solid rgba(74, 222, 128, 0.45);
+        }
+        .pending-work-badge {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 900;
+            background: rgba(251, 191, 36, 0.16);
+            color: #fde68a;
+            border: 1.5px solid rgba(251, 191, 36, 0.5);
+        }
+
+        .record-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; justify-content: flex-end; }
+
+        .add-more-panel {
+            display: none;
+            margin-top: 12px;
+            background: #1e293b;
+            border: 1.5px solid #38bdf8;
+            border-radius: 12px;
+            padding: 14px;
+        }
+        .add-more-panel h4 { font-size: 14px; font-weight: 900; color: #38bdf8; margin-bottom: 10px; }
+        .add-more-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+        .empty-msg { text-align: center; color: #94a3b8; padding: 26px 10px; font-size: 14px; font-weight: 700; }
+        .footer-note { text-align: center; color: #94a3b8; font-size: 12px; font-weight: 800; margin-top: 12px; letter-spacing: 0.5px; }
+
+        @media (max-width: 600px) {
+            .page-switcher { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- PROFESSIONAL TOP DASHBOARD HEADER -->
+    <div class="pro-header">
+        <div>
+            <div class="brand-badge">DIGITAL SEVA &amp; KHATA DASHBOARD</div>
+            <div class="shop-top-title">WASIM ONLINE CENTRE</div>
+            <div class="cursive-names">Wasim <span class="amp">&amp;</span> Neha</div>
+            <div class="brand-subtitle">WASIM &amp; NEHA ONLINE CENTRE — उधार खाता, गाँव/नंबर व काम-डॉक्यूमेंट्स रजिस्टर</div>
+        </div>
+        <div class="top-actions">
+            <button type="button" class="btn btn-blue btn-sm" onclick="exportActiveBackup()">वर्तमान पेज बैकअप</button>
+            <label class="btn btn-amber btn-sm" style="margin:0;">
+                बैकअप लोड
+                <input type="file" id="restoreInput" accept=".json" style="display:none;" onchange="importActiveBackup(event)">
+            </label>
+        </div>
+    </div>
+
+    <!-- 2 SEPARATE PAGES SWITCHER -->
+    <div class="page-switcher">
+        <button type="button" id="tabUdhar" class="page-tab-btn active" onclick="switchPage('udhar')">
+            💰 पेज 1: उधार-बाकी खाता
+        </button>
+        <button type="button" id="tabWork" class="page-tab-btn" onclick="switchPage('work')">
+            📄 पेज 2: काम और डॉक्यूमेंट्स रजिस्टर
+        </button>
+    </div>
+
+    <!-- ==================== PAGE 1: UDHAR KHATA ==================== -->
+    <div id="pageUdhar" class="page-section active">
+        <div class="summary-grid">
+            <div class="stat-card">
+                <span>कुल दिया गया उधार</span>
+                <strong id="udharTotalGiven" class="c-sky">₹0</strong>
+            </div>
+            <div class="stat-card">
+                <span>कुल वापस आया पैसा</span>
+                <strong id="udharTotalPaid" class="c-green">₹0</strong>
+            </div>
+            <div class="stat-card">
+                <span>कुल बाकी रकम (लेना है)</span>
+                <strong id="udharTotalDue" class="c-red">₹0</strong>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>💰 नया उधार-बाकी खाता खोलें</h2>
+            <form id="udharForm" onsubmit="addUdharRecord(event)">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="uName">व्यक्ति का नाम *</label>
+                        <input type="text" id="uName" placeholder="जैसे: रमेश कुमार" required>
+                    </div>
+                    <div class="field">
+                        <label for="uVillage">गाँव का नाम *</label>
+                        <input type="text" id="uVillage" placeholder="जैसे: रामपुर परिहात / बलुआ टोला" required>
+                    </div>
+                    <div class="field">
+                        <label for="uPhone">मोबाइल / कांटेक्ट नंबर</label>
+                        <input type="tel" id="uPhone" placeholder="जैसे: 98XXXXXXXX">
+                    </div>
+                    <div class="field">
+                        <label for="uAmount">इस काम/उधार की रकम (₹) *</label>
+                        <input type="number" id="uAmount" min="1" step="any" placeholder="जैसे: 10 या 50" required>
+                    </div>
+                    <div class="field">
+                        <label for="uPaid">अभी कितना जमा/वापस मिला (₹)</label>
+                        <input type="number" id="uPaid" min="0" step="any" value="0" placeholder="0">
+                    </div>
+
+                    <div class="field full-col">
+                        <label for="uWorkSelect">क्या काम / उधार लिया (चुनें) *</label>
+                        <select id="uWorkSelect" onchange="handleWorkSelection('u', this.value)">
+                            <option value="उधारी">उधारी</option>
+                            <option value="फोटोकॉपी">फोटोकॉपी</option>
+                            <option value="प्रिंट">प्रिंट</option>
+                            <option value="ऑनलाइन काम">ऑनलाइन काम</option>
+                            <option value="अन्य काम">अन्य काम</option>
+                        </select>
+                        <div id="uOnlineWrap" class="detail-input-box">
+                            <input type="text" id="uOnlineText" placeholder="कौन-सा काम ऑनलाइन कराया है, यहाँ लिखें...">
+                        </div>
+                        <div id="uOtherWrap" class="detail-input-box">
+                            <input type="text" id="uOtherText" placeholder="अन्य काम का नाम लिखें...">
+                        </div>
+                    </div>
+
+                    <div class="field full-col">
+                        <label for="uPhoto">ग्राहक या सामान की फोटो लगाएँ (वैकल्पिक)</label>
+                        <input type="file" id="uPhoto" accept="image/*" onchange="previewPhoto('u', event)">
+                        <div class="preview-wrap">
+                            <img id="uPhotoPreview" class="preview-img" alt="उधार फोटो प्रीव्यू">
+                            <span id="uPhotoInfo" class="record-meta">फोटो लगाने से पहचानने में आसानी रहेगी।</span>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-green w-full">उधार खाता सेव करें ✅</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="search-row">
+                <h2 style="margin:0;">📋 उधार-बाकी लिस्ट</h2>
+                <input type="text" id="udharSearch" placeholder="नाम, गाँव, नंबर या काम खोजें..." oninput="renderUdharList()">
+            </div>
+            <div id="udharList" class="records-list"></div>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 2: WORK & DOCUMENTS REGISTER ==================== -->
+    <div id="pageWork" class="page-section">
+        <div class="summary-grid">
+            <div class="stat-card">
+                <span>कुल दर्ज काम</span>
+                <strong id="workTotalCount" class="c-sky">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>बाकी / चल रहे काम</span>
+                <strong id="workPendingCount" class="c-amber">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>काम का कुल शुल्क / बाकी</span>
+                <strong id="workTotalDue" class="c-red">₹0</strong>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📄 काम और डॉक्यूमेंट्स जमा रजिस्टर</h2>
+            <form id="workForm" onsubmit="addWorkRecord(event)">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="wCustName">जिसका काम है उसका नाम *</label>
+                        <input type="text" id="wCustName" placeholder="जैसे: सुरेश प्रसाद" required>
+                    </div>
+                    <div class="field">
+                        <label for="wVillage">गाँव का नाम *</label>
+                        <input type="text" id="wVillage" placeholder="जैसे: रामपुर परिहात" required>
+                    </div>
+                    <div class="field">
+                        <label for="wPhone">मोबाइल / कांटेक्ट नंबर *</label>
+                        <input type="tel" id="wPhone" placeholder="जैसे: 98XXXXXXXX" required>
+                    </div>
+                    <div class="field">
+                        <label for="wRequestedBy">किसने काम करने बोला? *</label>
+                        <input type="text" id="wRequestedBy" placeholder="जैसे: खुद ग्राहक / पिताजी / रमेश भाई" required>
+                    </div>
+                    <div class="field">
+                        <label for="wFee">काम का पैसा (₹) (वैकल्पिक)</label>
+                        <input type="number" id="wFee" min="0" step="any" value="0" placeholder="0">
+                    </div>
+
+                    <div class="field full-col">
+                        <label for="wWorkSelect">क्या काम कराया है / करने बोला है (चुनें) *</label>
+                        <select id="wWorkSelect" onchange="handleWorkSelection('w', this.value)">
+                            <option value="पीएम किसान">पीएम किसान</option>
+                            <option value="फोटोकॉपी">फोटोकॉपी</option>
+                            <option value="प्रिंट">प्रिंट</option>
+                            <option value="ऑनलाइन काम">ऑनलाइन काम</option>
+                            <option value="अन्य काम">अन्य काम</option>
+                        </select>
+                        <div id="wOnlineWrap" class="detail-input-box">
+                            <input type="text" id="wOnlineText" placeholder="कौन-सा काम ऑनलाइन कराया है, यहाँ लिखें...">
+                        </div>
+                        <div id="wOtherWrap" class="detail-input-box">
+                            <input type="text" id="wOtherText" placeholder="अन्य काम क्या कराया है, यहाँ लिखें...">
+                        </div>
+                    </div>
+
+                    <div class="field full-col">
+                        <label for="wDocSelect">डॉक्यूमेंट्स में क्या दिया रखने के लिए (चुनें) *</label>
+                        <select id="wDocSelect" onchange="toggleOtherBox('wOtherDocWrap', this.value)">
+                            <option value="आधार कार्ड">आधार कार्ड</option>
+                            <option value="जमीन रसीद">जमीन रसीद</option>
+                            <option value="बैंक पासबुक">बैंक पासबुक</option>
+                            <option value="फोटो">फोटो</option>
+                            <option value="अन्य डॉक्यूमेंट">अन्य डॉक्यूमेंट</option>
+                        </select>
+                        <div class="chips-wrap" id="wDocQuickChips">
+                            <button type="button" class="chip-btn" onclick="quickAppendDoc('आधार कार्ड', this)">+ आधार कार्ड</button>
+                            <button type="button" class="chip-btn" onclick="quickAppendDoc('जमीन रसीद', this)">+ जमीन रसीद</button>
+                            <button type="button" class="chip-btn" onclick="quickAppendDoc('बैंक पासबुक', this)">+ बैंक पासबुक</button>
+                            <button type="button" class="chip-btn" onclick="quickAppendDoc('फोटो', this)">+ फोटो</button>
+                        </div>
+                        <div id="wOtherDocWrap" class="detail-input-box">
+                            <input type="text" id="wOtherDocText" placeholder="अन्य डॉक्यूमेंट का नाम लिखें...">
+                        </div>
+                        <input type="text" id="wDocDetail" style="margin-top:8px;" placeholder="रखे गए डॉक्यूमेंट्स का अतिरिक्त नाम/नोट (वैकल्पिक)...">
+                    </div>
+
+                    <div class="field full-col">
+                        <label for="wPhoto">डॉक्यूमेंट्स या व्यक्ति की फोटो लगाएँ (वैकल्पिक)</label>
+                        <input type="file" id="wPhoto" accept="image/*" onchange="previewPhoto('w', event)">
+                        <div class="preview-wrap">
+                            <img id="wPhotoPreview" class="preview-img" alt="डॉक्यूमेंट फोटो प्रीव्यू">
+                            <span id="wPhotoInfo" class="record-meta">जमा कागज़ या व्यक्ति की फोटो से याद रखने में आसानी होगी।</span>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-blue w-full">काम और डॉक्यूमेंट्स सेव करें ✅</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="search-row">
+                <h2 style="margin:0;">📋 जमा काम और डॉक्यूमेंट्स लिस्ट</h2>
+                <input type="text" id="workSearch" placeholder="नाम, गाँव, नंबर, किसने बोला या काम खोजें..." oninput="renderWorkList()">
+            </div>
+            <div id="workList" class="records-list"></div>
+        </div>
+    </div>
+
+    <div class="footer-note">WASIM &amp; NEHA ONLINE CENTRE — प्रोफेशनल उधार व काम रजिस्टर</div>
+</div>
+
+<script>
+    const UDHAR_KEY = "wasim_neha_pro_udhar_v4";
+    const WORK_KEY = "wasim_neha_pro_work_v4";
+
+    let currentPage = "udhar";
+
+    let udharRecords = [];
+    let uPhotoDataUrl = "";
+    let activeAddMoreUdharId = null;
+    let pendingExtraUPhoto = "";
+
+    let workRecords = [];
+    let wPhotoDataUrl = "";
+
+    function switchPage(pageName) {
+        currentPage = pageName;
+        document.getElementById("pageUdhar").classList.toggle("active", pageName === "udhar");
+        document.getElementById("pageWork").classList.toggle("active", pageName === "work");
+        document.getElementById("tabUdhar").classList.toggle("active", pageName === "udhar");
+        document.getElementById("tabWork").classList.toggle("active", pageName === "work");
+    }
+
+    function handleWorkSelection(prefix, selectedVal) {
+        const onlineWrap = document.getElementById(`${prefix}OnlineWrap`);
+        const otherWrap = document.getElementById(`${prefix}OtherWrap`);
+        if (onlineWrap) onlineWrap.classList.toggle("show", selectedVal === "ऑनलाइन काम");
+        if (otherWrap) otherWrap.classList.toggle("show", selectedVal === "अन्य काम");
+    }
+
+    function formatWorkLabel(selVal, onlineVal, otherVal) {
+        if (selVal === "ऑनलाइन काम") {
+            return onlineVal ? `ऑनलाइन काम (${onlineVal})` : "ऑनलाइन काम";
+        }
+        if (selVal === "अन्य काम") {
+            return otherVal ? `अन्य काम (${otherVal})` : "अन्य काम";
+        }
+        return selVal;
+    }
+
+    function toggleOtherBox(boxId, selectedVal) {
+        const box = document.getElementById(boxId);
+        if (!box) return;
+        box.classList.toggle("show", selectedVal === "अन्य डॉक्यूमेंट");
+    }
+
+    function quickAppendDoc(docName, btnEl) {
+        btnEl.classList.toggle("active");
+        const docInput = document.getElementById("wDocDetail");
+        const current = docInput.value.split(",").map(s => s.trim()).filter(Boolean);
+        const idx = current.indexOf(docName);
+        if (idx >= 0) {
+            current.splice(idx, 1);
+        } else {
+            current.push(docName);
+        }
+        docInput.value = current.join(", ");
+    }
+
+    function nowFormatted() {
+        const now = new Date();
+        return now.toLocaleDateString("hi-IN") + " " + now.toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function formatRupee(num) {
+        return "₹" + Number(num || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    }
+
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function previewPhoto(prefix, event) {
+        const file = event.target.files && event.target.files[0];
+        const imgEl = document.getElementById(`${prefix}PhotoPreview`);
+        const infoEl = document.getElementById(`${prefix}PhotoInfo`);
+
+        if (!file) {
+            if (prefix === "u") uPhotoDataUrl = "";
+            else wPhotoDataUrl = "";
+            imgEl.style.display = "none";
+            infoEl.innerText = "फोटो लगाने से पहचानने में आसानी रहेगी।";
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const dataUrl = String(e.target.result || "");
+            if (prefix === "u") uPhotoDataUrl = dataUrl;
+            else wPhotoDataUrl = dataUrl;
+            imgEl.src = dataUrl;
+            imgEl.style.display = "block";
+            infoEl.innerText = `चुनी गई फोटो: ${file.name}`;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // ==================== PAGE 1: UDHAR ====================
+    function loadUdhar() {
+        try {
+            const raw = localStorage.getItem(UDHAR_KEY);
+            udharRecords = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(udharRecords)) udharRecords = [];
+        } catch (_) {
+            udharRecords = [];
+        }
+    }
+
+    function saveUdhar() {
+        try {
+            localStorage.setItem(UDHAR_KEY, JSON.stringify(udharRecords));
+            return true;
+        } catch (_) {
+            alert("ब्राउज़र की स्टोरेज भर गई है! कृपया बैकअप डाउनलोड करके पुरानी एंट्री हटा दें।");
+            return false;
+        }
+    }
+
+    function addUdharRecord(e) {
+        e.preventDefault();
+        const name = document.getElementById("uName").value.trim();
+        const village = document.getElementById("uVillage").value.trim();
+        const phone = document.getElementById("uPhone").value.trim();
+        const amt = parseFloat(document.getElementById("uAmount").value) || 0;
+        const paid = parseFloat(document.getElementById("uPaid").value) || 0;
+        const selCat = document.getElementById("uWorkSelect").value;
+        const onlineCat = document.getElementById("uOnlineText").value.trim();
+        const otherCat = document.getElementById("uOtherText").value.trim();
+
+        if (selCat === "ऑनलाइन काम" && !onlineCat) {
+            alert("कृपया लिखें कि कौन-सा काम ऑनलाइन कराया है।");
+            return;
+        }
+        if (selCat === "अन्य काम" && !otherCat) {
+            alert("कृपया अन्य काम का नाम लिखें।");
+            return;
+        }
+
+        const catLabel = formatWorkLabel(selCat, onlineCat, otherCat);
+
+        if (!name || !village || amt <= 0) {
+            alert("कृपया नाम, गाँव का नाम और सही रकम भरें।");
+            return;
+        }
+
+        const timeStr = nowFormatted();
+        const entry = {
+            id: "u_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            name,
+            village,
+            phone,
+            totalAmount: amt,
+            paidAmount: Math.min(paid, amt),
+            photo: uPhotoDataUrl || "",
+            dateStr: timeStr,
+            items: [{ text: catLabel, amount: amt, time: timeStr }]
+        };
+
+        udharRecords.unshift(entry);
+        if (!saveUdhar()) {
+            udharRecords.shift();
+            return;
+        }
+
+        document.getElementById("udharForm").reset();
+        document.getElementById("uPaid").value = "0";
+        document.getElementById("uOnlineWrap").classList.remove("show");
+        document.getElementById("uOtherWrap").classList.remove("show");
+        uPhotoDataUrl = "";
+        document.getElementById("uPhotoPreview").style.display = "none";
+        document.getElementById("uPhotoInfo").innerText = "फोटो लगाने से पहचानने में आसानी रहेगी।";
+        renderUdharList();
+    }
+
+    function toggleAddMoreUdhar(id) {
+        activeAddMoreUdharId = activeAddMoreUdharId === id ? null : id;
+        pendingExtraUPhoto = "";
+        renderUdharList();
+    }
+
+    function handleExtraUSelect(id, val) {
+        const onlineWrap = document.getElementById(`extraUOnlineWrap_${id}`);
+        const otherWrap = document.getElementById(`extraUOtherWrap_${id}`);
+        if (onlineWrap) onlineWrap.classList.toggle("show", val === "ऑनलाइन काम");
+        if (otherWrap) otherWrap.classList.toggle("show", val === "अन्य काम");
+    }
+
+    function handleExtraUPhoto(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) {
+            pendingExtraUPhoto = "";
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            pendingExtraUPhoto = String(e.target.result || "");
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function saveMoreUdhar(id) {
+        const rec = udharRecords.find(r => r.id === id);
+        if (!rec) return;
+
+        const selEl = document.getElementById(`extraUSelect_${id}`);
+        const onlineEl = document.getElementById(`extraUOnline_${id}`);
+        const otherEl = document.getElementById(`extraUOther_${id}`);
+        const amtEl = document.getElementById(`extraUAmt_${id}`);
+
+        const selVal = selEl ? selEl.value : "उधारी";
+        const onlineVal = onlineEl ? onlineEl.value.trim() : "";
+        const otherVal = otherEl ? otherEl.value.trim() : "";
+        const amt = amtEl ? parseFloat(amtEl.value) : 0;
+
+        if (selVal === "ऑनलाइन काम" && !onlineVal) {
+            alert("कृपया लिखें कि दोबारा कौन-सा काम ऑनलाइन कराया है।");
+            return;
+        }
+        if (selVal === "अन्य काम" && !otherVal) {
+            alert("कृपया अन्य काम का नाम लिखें।");
+            return;
+        }
+
+        const catLabel = formatWorkLabel(selVal, onlineVal, otherVal);
+
+        if (isNaN(amt) || amt <= 0) {
+            alert("कृपया दोबारा की रकम (₹) डालें।");
+            return;
+        }
+
+        const prevTotal = Number(rec.totalAmount || 0);
+        const prevPhoto = rec.photo || "";
+        const prevItems = Array.isArray(rec.items) ? [...rec.items] : [];
+
+        rec.items = [...prevItems, { text: catLabel, amount: amt, time: nowFormatted() }];
+        rec.totalAmount = prevTotal + amt;
+        if (pendingExtraUPhoto) rec.photo = pendingExtraUPhoto;
+
+        if (!saveUdhar()) {
+            rec.items = prevItems;
+            rec.totalAmount = prevTotal;
+            rec.photo = prevPhoto;
+            return;
+        }
+
+        activeAddMoreUdharId = null;
+        pendingExtraUPhoto = "";
+        renderUdharList();
+    }
+
+    function addUdharPayment(id) {
+        const rec = udharRecords.find(r => r.id === id);
+        if (!rec) return;
+        const due = Math.max(0, rec.totalAmount - rec.paidAmount);
+        if (due <= 0) {
+            alert("इस उधार खाते का पूरा पैसा पहले ही चुक गया है।");
+            return;
+        }
+        const input = prompt(`${rec.name} (${rec.village || ""}) का अभी ${formatRupee(due)} उधार बाकी है।\nकितना पैसा वापस मिला है?`, String(due));
+        if (input === null) return;
+        const addAmt = parseFloat(input);
+        if (isNaN(addAmt) || addAmt <= 0) {
+            alert("कृपया सही रकम डालें।");
+            return;
+        }
+        rec.paidAmount = Math.min(rec.totalAmount, rec.paidAmount + addAmt);
+        saveUdhar();
+        renderUdharList();
+    }
+
+    function deleteUdhar(id) {
+        const rec = udharRecords.find(r => r.id === id);
+        if (!rec) return;
+        if (!confirm(`क्या आप "${rec.name}" का यह उधार खाता हटाना चाहते हैं?`)) return;
+        if (activeAddMoreUdharId === id) {
+            activeAddMoreUdharId = null;
+            pendingExtraUPhoto = "";
+        }
+        udharRecords = udharRecords.filter(r => r.id !== id);
+        saveUdhar();
+        renderUdharList();
+    }
+
+    function renderUdharList() {
+        let sumTotal = 0, sumPaid = 0, sumDue = 0;
+        udharRecords.forEach(r => {
+            const t = Number(r.totalAmount || 0);
+            const p = Number(r.paidAmount || 0);
+            sumTotal += t;
+            sumPaid += p;
+            sumDue += Math.max(0, t - p);
+        });
+
+        document.getElementById("udharTotalGiven").innerText = formatRupee(sumTotal);
+        document.getElementById("udharTotalPaid").innerText = formatRupee(sumPaid);
+        document.getElementById("udharTotalDue").innerText = formatRupee(sumDue);
+
+        const q = (document.getElementById("udharSearch").value || "").trim().toLowerCase();
+        const filtered = udharRecords.filter(r => {
+            if (!q) return true;
+            const itemHit = Array.isArray(r.items) && r.items.some(it => (it.text || "").toLowerCase().includes(q));
+            return (
+                (r.name && r.name.toLowerCase().includes(q)) ||
+                (r.village && r.village.toLowerCase().includes(q)) ||
+                (r.phone && r.phone.toLowerCase().includes(q)) ||
+                itemHit
+            );
+        });
+
+        const listEl = document.getElementById("udharList");
+        if (filtered.length === 0) {
+            listEl.innerHTML = `<div class="empty-msg">उधार-बाकी खाते में अभी कोई एंट्री नहीं है।</div>`;
+            return;
+        }
+
+        listEl.innerHTML = filtered.map(r => {
+            const due = Math.max(0, Number(r.totalAmount || 0) - Number(r.paidAmount || 0));
+            const photoHtml = r.photo
+                ? `<img src="${r.photo}" class="record-photo" alt="${escapeHtml(r.name)}">`
+                : `<div class="no-photo">फोटो नहीं</div>`;
+            const badge = due > 0
+                ? `<span class="due-badge">बाकी: ${formatRupee(due)}</span>`
+                : `<span class="paid-badge">हिसाब पूरा ✅</span>`;
+
+            const itemsHtml = (r.items || []).map((it, idx) => `
+                <div class="item-row">
+                    <div class="item-header-line">
+                        <div>
+                            <strong>${idx + 1}. ${escapeHtml(it.text)}</strong>
+                            ${it.time ? `<span class="item-time"> (${escapeHtml(it.time)})</span>` : ""}
+                        </div>
+                        <span class="money-mark">${formatRupee(it.amount)}</span>
+                    </div>
+                </div>
+            `).join("");
+
+            const isOpen = activeAddMoreUdharId === r.id;
+            const panelHtml = `
+                <div class="add-more-panel" style="display:${isOpen ? "block" : "none"};">
+                    <h4>➕ ${escapeHtml(r.name)} के इसी उधार खाते में दोबारा जोड़ें</h4>
+                    <div class="field">
+                        <label for="extraUSelect_${r.id}">दोबारा क्या काम / उधार लिया (चुनें):</label>
+                        <select id="extraUSelect_${r.id}" onchange="handleExtraUSelect('${r.id}', this.value)">
+                            <option value="उधारी">उधारी</option>
+                            <option value="फोटोकॉपी">फोटोकॉपी</option>
+                            <option value="प्रिंट">प्रिंट</option>
+                            <option value="ऑनलाइन काम">ऑनलाइन काम</option>
+                            <option value="अन्य काम">अन्य काम</option>
+                        </select>
+                        <div id="extraUOnlineWrap_${r.id}" class="detail-input-box">
+                            <input type="text" id="extraUOnline_${r.id}" placeholder="कौन-सा काम ऑनलाइन कराया है, यहाँ लिखें...">
+                        </div>
+                        <div id="extraUOtherWrap_${r.id}" class="detail-input-box">
+                            <input type="text" id="extraUOther_${r.id}" placeholder="अन्य काम का नाम लिखें...">
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field" style="margin-bottom:0;">
+                            <label for="extraUAmt_${r.id}">दोबारा की रकम (₹) *</label>
+                            <input type="number" id="extraUAmt_${r.id}" min="1" step="any" placeholder="जैसे: 10 या 50">
+                        </div>
+                        <div class="field" style="margin-bottom:0;">
+                            <label for="extraUPhoto_${r.id}">नई फोटो (वैकल्पिक)</label>
+                            <input type="file" id="extraUPhoto_${r.id}" accept="image/*" onchange="handleExtraUPhoto(event)">
+                        </div>
+                    </div>
+                    <div class="add-more-actions">
+                        <button type="button" class="btn btn-green btn-sm" onclick="saveMoreUdhar('${r.id}')">इसी खाते में जोड़ें ✅</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleAddMoreUdhar('${r.id}')">बंद करें</button>
+                    </div>
+                </div>
+            `;
+
+            return `
+                <div class="record-item">
+                    <div class="record-top">
+                        <div class="record-left">
+                            ${photoHtml}
+                            <div style="flex:1;">
+                                <div class="record-name">${escapeHtml(r.name)}</div>
+                                <div class="record-meta">
+                                    ${r.village ? `🏡 गाँव: <strong>${escapeHtml(r.village)}</strong> • ` : ""}
+                                    ${r.phone ? `📞 ${escapeHtml(r.phone)} • ` : ""}
+                                    🕒 ${escapeHtml(r.dateStr)}
+                                </div>
+                                <div class="items-box">
+                                    <div class="items-title">लिया गया काम / उधार (${(r.items || []).length} बार):</div>
+                                    ${itemsHtml}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="amounts">
+                            <div>कुल उधार: <span class="big-total-num">${formatRupee(r.totalAmount)}</span></div>
+                            <div>वापस मिला: <strong>${formatRupee(r.paidAmount)}</strong></div>
+                            ${badge}
+                            <div class="record-actions">
+                                <button type="button" class="btn btn-blue btn-sm" onclick="toggleAddMoreUdhar('${r.id}')">+ दोबारा जोड़ें</button>
+                                ${due > 0 ? `<button type="button" class="btn btn-green btn-sm" onclick="addUdharPayment('${r.id}')">जमा लें</button>` : ""}
+                                <button type="button" class="btn btn-red btn-sm" onclick="deleteUdhar('${r.id}')">हटाएँ</button>
+                            </div>
+                        </div>
+                    </div>
+                    ${panelHtml}
+                </div>
+            `;
+        }).join("");
+    }
+
+    // ==================== PAGE 2: WORK & DOCUMENTS ====================
+    function loadWork() {
+        try {
+            const raw = localStorage.getItem(WORK_KEY);
+            workRecords = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(workRecords)) workRecords = [];
+        } catch (_) {
+            workRecords = [];
+        }
+    }
+
+    function saveWork() {
+        try {
+            localStorage.setItem(WORK_KEY, JSON.stringify(workRecords));
+            return true;
+        } catch (_) {
+            alert("ब्राउज़र की स्टोरेज भर गई है! कृपया बैकअप डाउनलोड करके पुरानी एंट्री हटा दें।");
+            return false;
+        }
+    }
+
+    function addWorkRecord(e) {
+        e.preventDefault();
+        const custName = document.getElementById("wCustName").value.trim();
+        const village = document.getElementById("wVillage").value.trim();
+        const phone = document.getElementById("wPhone").value.trim();
+        const requestedBy = document.getElementById("wRequestedBy").value.trim();
+        const fee = parseFloat(document.getElementById("wFee").value) || 0;
+
+        const selWork = document.getElementById("wWorkSelect").value;
+        const onlineWork = document.getElementById("wOnlineText").value.trim();
+        const otherWork = document.getElementById("wOtherText").value.trim();
+
+        if (selWork === "ऑनलाइन काम" && !onlineWork) {
+            alert("कृपया लिखें कि कौन-सा काम ऑनलाइन कराया है।");
+            return;
+        }
+        if (selWork === "अन्य काम" && !otherWork) {
+            alert("कृपया अन्य काम का नाम लिखें।");
+            return;
+        }
+
+        const selDoc = document.getElementById("wDocSelect").value;
+        const otherDoc = document.getElementById("wOtherDocText").value.trim();
+        const docDetail = document.getElementById("wDocDetail").value.trim();
+
+        const finalWorkType = formatWorkLabel(selWork, onlineWork, otherWork);
+
+        const docParts = [];
+        if (selDoc === "अन्य डॉक्यूमेंट") {
+            if (otherDoc) docParts.push(`अन्य डॉक्यूमेंट (${otherDoc})`);
+        } else {
+            docParts.push(selDoc);
+        }
+        if (docDetail) docParts.push(docDetail);
+        const finalDocs = docParts.join(" — ");
+
+        if (!custName || !village || !phone || !requestedBy) {
+            alert("कृपया नाम, गाँव का नाम, कांटेक्ट नंबर और किसने बोला — भरें।");
+            return;
+        }
+
+        const entry = {
+            id: "w_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            custName,
+            village,
+            phone,
+            requestedBy,
+            workType: finalWorkType,
+            docsText: finalDocs || selDoc,
+            fee: Math.max(0, fee),
+            done: false,
+            photo: wPhotoDataUrl || "",
+            dateStr: nowFormatted()
+        };
+
+        workRecords.unshift(entry);
+        if (!saveWork()) {
+            workRecords.shift();
+            return;
+        }
+
+        document.getElementById("workForm").reset();
+        document.getElementById("wFee").value = "0";
+        document.getElementById("wOnlineWrap").classList.remove("show");
+        document.getElementById("wOtherWrap").classList.remove("show");
+        document.getElementById("wOtherDocWrap").classList.remove("show");
+        document.querySelectorAll("#wDocQuickChips .chip-btn").forEach(b => b.classList.remove("active"));
+        wPhotoDataUrl = "";
+        document.getElementById("wPhotoPreview").style.display = "none";
+        document.getElementById("wPhotoInfo").innerText = "जमा कागज़ या व्यक्ति की फोटो से याद रखने में आसानी होगी।";
+        renderWorkList();
+    }
+
+    function toggleWorkDone(id) {
+        const rec = workRecords.find(r => r.id === id);
+        if (!rec) return;
+        rec.done = !rec.done;
+        saveWork();
+        renderWorkList();
+    }
+
+    function deleteWork(id) {
+        const rec = workRecords.find(r => r.id === id);
+        if (!rec) return;
+        if (!confirm(`क्या आप "${rec.custName}" का यह काम/डॉक्यूमेंट्स रिकॉर्ड हटाना चाहते हैं?`)) return;
+        workRecords = workRecords.filter(r => r.id !== id);
+        saveWork();
+        renderWorkList();
+    }
+
+    function renderWorkList() {
+        const totalCount = workRecords.length;
+        const pendingCount = workRecords.filter(r => !r.done).length;
+        const pendingFee = workRecords.reduce((acc, r) => acc + (!r.done ? Number(r.fee || 0) : 0), 0);
+
+        document.getElementById("workTotalCount").innerText = String(totalCount);
+        document.getElementById("workPendingCount").innerText = String(pendingCount);
+        document.getElementById("workTotalDue").innerText = formatRupee(pendingFee);
+
+        const q = (document.getElementById("workSearch").value || "").trim().toLowerCase();
+        const filtered = workRecords.filter(r => {
+            if (!q) return true;
+            return (
+                (r.custName && r.custName.toLowerCase().includes(q)) ||
+                (r.village && r.village.toLowerCase().includes(q)) ||
+                (r.phone && r.phone.toLowerCase().includes(q)) ||
+                (r.requestedBy && r.requestedBy.toLowerCase().includes(q)) ||
+                (r.workType && r.workType.toLowerCase().includes(q)) ||
+                (r.docsText && r.docsText.toLowerCase().includes(q))
+            );
+        });
+
+        const listEl = document.getElementById("workList");
+        if (filtered.length === 0) {
+            listEl.innerHTML = `<div class="empty-msg">काम और डॉक्यूमेंट्स रजिस्टर में अभी कोई एंट्री नहीं है।</div>`;
+            return;
+        }
+
+        listEl.innerHTML = filtered.map(r => {
+            const photoHtml = r.photo
+                ? `<img src="${r.photo}" class="record-photo" alt="${escapeHtml(r.custName)}">`
+                : `<div class="no-photo">फोटो नहीं</div>`;
+
+            const statusBadge = r.done
+                ? `<span class="paid-badge">काम पूरा / वापस ✅</span>`
+                : `<span class="pending-work-badge">बाकी / करना है ⏳</span>`;
+
+            return `
+                <div class="record-item">
+                    <div class="record-top">
+                        <div class="record-left">
+                            ${photoHtml}
+                            <div style="flex:1;">
+                                <div class="record-name">${escapeHtml(r.custName)}</div>
+                                <div class="record-meta">
+                                    ${r.village ? `🏡 गाँव: <strong>${escapeHtml(r.village)}</strong> • ` : ""}
+                                    📞 ${escapeHtml(r.phone)} •
+                                    🗣️ किसने बोला: <strong>${escapeHtml(r.requestedBy)}</strong> •
+                                    🕒 ${escapeHtml(r.dateStr)}
+                                </div>
+                                <div class="items-box">
+                                    <div class="item-row" style="border:none; padding-top:0;">
+                                        <strong>📌 क्या काम कराया:</strong> ${escapeHtml(r.workType)}
+                                    </div>
+                                    <div class="item-sub">
+                                        <strong>📄 डॉक्यूमेंट्स में क्या दिया:</strong> ${escapeHtml(r.docsText)}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="amounts">
+                            <div>काम का पैसा: <span class="money-mark">${formatRupee(r.fee)}</span></div>
+                            ${statusBadge}
+                            <div class="record-actions">
+                                <button type="button" class="btn btn-green btn-sm" onclick="toggleWorkDone('${r.id}')">${r.done ? "बाकी करें" : "पूरा हुआ ✅"}</button>
+                                <button type="button" class="btn btn-red btn-sm" onclick="deleteWork('${r.id}')">हटाएँ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    // ==================== BACKUP / RESTORE ====================
+    function exportActiveBackup() {
+        const isUdhar = currentPage === "udhar";
+        const dataToSave = isUdhar ? udharRecords : workRecords;
+        const prefix = isUdhar ? "udhar-khata" : "kaam-documents-register";
+        const blob = new Blob([JSON.stringify(dataToSave, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${prefix}-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function importActiveBackup(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const parsed = JSON.parse(String(e.target.result || "[]"));
+                if (!Array.isArray(parsed)) throw new Error("Invalid format");
+                if (currentPage === "udhar") {
+                    udharRecords = parsed;
+                    saveUdhar();
+                    renderUdharList();
+                } else {
+                    workRecords = parsed;
+                    saveWork();
+                    renderWorkList();
+                }
+                alert("बैकअप सफलतापूर्वक लोड हो गया है!");
+            } catch (_) {
+                alert("यह बैकअप फाइल सही नहीं है।");
+            }
+        };
+        reader.readAsText(file);
+        event.target.value = "";
+    }
+
+    loadUdhar();
+    loadWork();
+    renderUdharList();
+    renderWorkList();
+</script>
+
+</body>
+</html>
