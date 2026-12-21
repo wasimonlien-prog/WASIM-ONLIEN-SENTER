@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Dancing+Script:wght@700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
 body{background:#0f172a;padding:20px;color:#fff;min-height:100vh}
@@ -19,10 +19,13 @@ body{background:#0f172a;padding:20px;color:#fff;min-height:100vh}
 .login-cursive,.header-cursive-names{font-family:'Dancing Script',cursive!important;font-size:38px;color:#fbbf24;font-weight:bold;margin:7px 0;text-shadow:0 0 15px #fbbf2480}
 .login-cursive .amp,.header-cursive-names .amp{color:#38bdf8}
 .login-box p{color:#94a3b8;font-size:13px;margin:12px 0 20px;font-weight:600}
-.login-box input{width:100%;padding:13px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:white;margin-bottom:12px;text-align:center}
+.login-label{display:block;text-align:left;font-size:12px;color:#cbd5e1;margin:0 0 5px 2px;font-weight:600}
+.login-box input{width:100%;padding:13px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:white;margin-bottom:12px;text-align:center;font-size:17px}
+.login-box input[readonly]{color:#38bdf8;border-color:#0284c7;background:#0b192c;letter-spacing:2px}
+#pinInput{font-size:18px;letter-spacing:4px}
 .login-box button{width:100%;padding:13px;background:#16a34a;color:white;border:0;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
 .banner-header{background:#0f172a;border:2px solid #38bdf8;border-radius:14px;padding:18px;text-align:center;margin-bottom:20px}
-.alhamdulillah-text{font: bold 28px 'Amiri',serif;color:#34d399}
+.alhamdulillah-text{font:bold 28px 'Amiri',serif;color:#34d399}
 .main-title{font-size:clamp(22px,4vw,30px);font-weight:900;color:#38bdf8;letter-spacing:1px}
 .header-cursive-names{font-size:40px}
 .sub-tagline{background:#38bdf8;color:#0f172a;font-size:13px;font-weight:800;padding:6px 15px;border-radius:20px;display:inline-block;margin:5px}
@@ -36,10 +39,13 @@ body{background:#0f172a;padding:20px;color:#fff;min-height:100vh}
 .upload-card input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .upload-card h3{font-size:15px;color:#38bdf8}.upload-card p{font-size:12px;color:#94a3b8}
 .editor-section{display:none;flex-direction:column;gap:15px;margin-bottom:22px;background:#1e293b;padding:18px;border-radius:12px;border:2px solid #38bdf8}
-.editor-header{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid #334155;padding-bottom:10px}
+.editor-header{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid #334155;padding-bottom:10px;flex-wrap:wrap}
 .editor-header h3{color:#38bdf8;font-size:16px}
+.pdf-page-bar{display:none;align-items:center;gap:8px;background:#0f172a;border:1px solid #38bdf8;padding:8px 12px;border-radius:8px;font-size:12px;color:#e2e8f0}
+.pdf-page-bar button,.pdf-page-bar select{background:#0284c7;color:#fff;border:0;border-radius:6px;padding:5px 10px;font-weight:bold;cursor:pointer}
+.pdf-page-bar select{background:#1e293b;border:1px solid #38bdf8}
 .editor-body{display:grid;grid-template-columns:2fr 1fr;gap:15px;align-items:start}
-.image-container{height:380px;width:100%;background:#000;border-radius:8px;overflow:hidden}
+.image-container{height:380px;width:100%;background:#000;border-radius:8px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}.image-container #sourceImage{display:none}.perspective-canvas{position:relative;display:block;width:auto!important;height:auto!important;max-width:100%;max-height:100%;touch-action:none;cursor:crosshair}
 .image-container img{max-width:100%;display:block}
 .adjust-panel{background:#0f172a;padding:13px;border-radius:8px;border:1px solid #334155;max-height:450px;overflow:auto}
 .panel-mode-tabs,.rotate-bar{display:flex;gap:6px;margin-bottom:12px;background:#1e293b;padding:6px;border-radius:6px}
@@ -72,6 +78,7 @@ body{background:#0f172a;padding:20px;color:#fff;min-height:100vh}
 .corner-handle.sw{left:-7px;bottom:-7px;cursor:nesw-resize}.corner-handle.w{left:-7px;top:50%;transform:translateY(-50%);cursor:ew-resize}
 @media print{.corner-handle{display:none!important}}
 .item-card,.item-passbook{min-width:35px;min-height:35px}
+
 @media(max-width:700px){body{padding:8px}.container{padding:12px}.editor-body{grid-template-columns:1fr}.image-container{height:300px}.scan-box-container{gap:8px}.upload-card{padding:18px 5px}.preview-area{justify-content:flex-start;padding:10px}.preview-tools button{flex:1}.header-info-bar{font-size:10px}}
 @media print{
  @page{size:A4 portrait;margin:0}
@@ -90,9 +97,11 @@ body{background:#0f172a;padding:20px;color:#fff;min-height:100vh}
  <div class="login-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><h2>WASIM ONLINE CENTRE</h2>
  <div class="login-cursive">⭐ Wasim <span class="amp">&</span> Neha ⭐</div>
  <p>CSC Pro Scan Studio Secure Login</p>
- <input type="text" id="userIdInput" placeholder="User ID दर्ज करें">
- <input type="password" id="passInput" placeholder="Password दर्ज करें">
- <button onclick="checkLogin()">🔒 लॉग इन करें</button><p id="loginError" style="color:#ef4444"></p>
+ <label class="login-label" for="userIdInput">User ID (पहले से डाला हुआ है)</label>
+ <input type="text" id="userIdInput" value="9334952193" readonly>
+ <label class="login-label" for="pinInput">PIN डालें</label>
+ <input type="password" id="pinInput" inputmode="numeric" maxlength="6" placeholder="PIN दर्ज करें" autofocus onkeydown="if(event.key==='Enter')checkPin()">
+ <button onclick="checkPin()">🔓 लॉग इन करें</button><p id="loginError" style="color:#ef4444;margin-top:10px"></p>
 </div></div>
 <div class="container">
  <div class="banner-header">
@@ -106,13 +115,25 @@ body{background:#0f172a;padding:20px;color:#fff;min-height:100vh}
    <option value="idcard">ID Card / Aadhaar (ऑटो क्रॉप साइज़)</option><option value="passbook">Bank Passbook (बड़ा पेज साइज़)</option><option value="passport">Passport / Document (पासपोर्ट साइज़)</option>
   </select>
  </div>
- <div class="section-title" id="uploadTitle">1. SCAN DOCUMENTS (डॉक्यूमेंट अपलोड करें)</div>
+ <div class="section-title" id="uploadTitle">1. SCAN DOCUMENTS (फोटो या PDF अपलोड करें)</div>
  <div class="scan-box-container">
-  <div class="upload-card" id="frontCardBox"><h3 id="box1Title">📇 Front Side</h3><p id="box1Desc">क्लिक करके आधार/आईडी का फ्रंट फोटो चुनें</p><input type="file" id="frontInput" accept="image/*" onchange="handleFileSelect(event,'front')"></div>
-  <div class="upload-card" id="backCardBox"><h3 id="box2Title">🔄 Back Side</h3><p id="box2Desc">क्लिक करके आधार/आईडी का बैक फोटो चुनें</p><input type="file" id="backInput" accept="image/*" onchange="handleFileSelect(event,'back')"></div>
+  <div class="upload-card" id="frontCardBox"><h3 id="box1Title">📇 Front Side</h3><p id="box1Desc">क्लिक करके आधार/आईडी का फ्रंट फोटो या PDF चुनें</p><input type="file" id="frontInput" accept="image/*,application/pdf,.pdf" onchange="handleFileSelect(event,'front')"></div>
+  <div class="upload-card" id="backCardBox"><h3 id="box2Title">🔄 Back Side</h3><p id="box2Desc">क्लिक करके आधार/आईडी का बैक फोटो या PDF चुनें</p><input type="file" id="backInput" accept="image/*,application/pdf,.pdf" onchange="handleFileSelect(event,'back')"></div>
  </div>
  <div class="editor-section" id="editorSection">
-  <div class="editor-header"><h3 id="adjustTitle">✨ ADJUST SCAN</h3><button onclick="closeEditor()" style="background:#ef4444;padding:7px 12px;border:0;color:white;border-radius:5px">✕ रद्द करें</button></div>
+  <div class="editor-header">
+   <h3 id="adjustTitle">✨ ADJUST SCAN</h3>
+   <div class="pdf-page-bar" id="pdfPageBar">
+    <span>📄 PDF पेज:</span>
+    <button type="button" onclick="changePdfPage(-1)">◀</button>
+    <select id="pdfPageSelect" onchange="renderPdfPage(+this.value)"></select>
+    <button type="button" onclick="changePdfPage(1)">▶</button>
+   </div>
+   <button onclick="closeEditor()" style="background:#ef4444;padding:7px 12px;border:0;color:white;border-radius:5px">✕ रद्द करें</button>
+  </div>
+  <div style="background:#0f172a;padding:10px;border:1px solid #334155;border-radius:9px;color:#cbd5e1;font-size:12px;text-align:center">
+   📐 <b style="color:#38bdf8">PHOTOSHOP MANUAL PERSPECTIVE CROP</b> — फोटो पर उंगली/माउस दबाकर अपनी मर्जी से क्रॉप बॉक्स खींचें। फिर चारों गोल हैंडल अलग-अलग खींचकर डॉक्यूमेंट के कोनों पर सेट करें। <button type="button" onclick="resetPerspectiveCrop()" style="margin-left:8px;background:#0284c7;color:#fff;border:0;border-radius:5px;padding:5px 9px;font-weight:bold">↺ फिर से चुनें</button><div id="cropPointStatus" style="margin-top:6px;color:#fbbf24">फोटो पर दबाकर क्रॉप बॉक्स खींचें</div>
+  </div>
   <div class="editor-body">
    <div class="image-container"><img id="sourceImage" src="" alt="Source"></div>
    <div class="adjust-panel">
@@ -129,7 +150,7 @@ body{background:#0f172a;padding:20px;color:#fff;min-height:100vh}
   </div>
  </div>
  <div class="action-bar"><button class="action-btn btn-print" onclick="window.print()">🖨️ A4 प्रिंट करें (Print / PDF)</button><button id="bottomConfirmBtn" class="action-btn btn-bottom-confirm" onclick="confirmCrop()">✓ HD CONFIRM SCAN</button></div>
- <div class="section-title">A4 PAGE PREVIEW — नीचे फोटो को घुमाएं, Zoom करें और हैंडल से आकार बदलें</div>
+ <div class="section-title">A4 PAGE PREVIEW — नीचे फोटो/PDF को घुमाएं, Zoom करें और हैंडल से आकार बदलें</div>
  <div class="preview-tools">
   <div class="tool-label">🧭 A4 फोटो रोटेट और ज़ूम कंट्रोल</div>
   <select id="previewTarget" class="target-select" aria-label="किस फोटो को एडजस्ट करें"><option value="front">Front / पहला फोटो</option><option value="back">Back / दूसरा फोटो</option></select>
@@ -139,48 +160,224 @@ body{background:#0f172a;padding:20px;color:#fff;min-height:100vh}
   <button class="zoom" onclick="adjustPreviewZoom(0.1)">＋ Zoom In</button>
   <button class="reset" onclick="resetPreviewAdjust()">⟲ Reset</button>
   <button style="background:#dc2626" onclick="autoTrimPreview()">✂️ ऑटो कटिंग</button>
-  <div class="preview-help">चारों पीले कोनों को खींचकर बॉक्स का आकार बदलें। ऑटो कटिंग फोटो के बाहरी सफेद खाली किनारे हटाएगी।<br>फोटो के चारों कोनों और चारों किनारों के सफेद हैंडल खींचकर Photoshop की तरह चौड़ाई/ऊँचाई बदलें। फोटो को पकड़कर खिसकाएँ। 90° और Zoom के बदलाव प्रिंट/PDF में भी लागू होंगे।</div>
+  <div class="preview-help">चारों पीले कोनों को खींचकर बॉक्स का आकार बदलें। ऑटो कटिंग फोटो/PDF के बाहरी सफेद खाली किनारे हटाएगी।<br>फोटो के चारों कोनों और चारों किनारों के सफेद हैंडल खींचकर Photoshop की तरह चौड़ाई/ऊँचाई बदलें। फोटो को पकड़कर खिसकाएँ। 90° और Zoom के बदलाव प्रिंट/PDF में भी लागू होंगे।</div>
  </div>
- <div class="preview-area"><div class="a4-page" id="a4Page"><p style="color:#888;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)">कृपया ऊपर से फोटो अपलोड करें...</p></div></div>
+ <div class="preview-area"><div class="a4-page" id="a4Page"><p style="color:#888;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)">कृपया ऊपर से फोटो या PDF अपलोड करें...</p></div></div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script async src="https://docs.opencv.org/4.x/opencv.js"></script>
 <script>
-function checkLogin(){
- const uid=document.getElementById('userIdInput').value.trim(),pwd=document.getElementById('passInput').value.trim();
- if(uid==="9334952193"&&pwd==="Foot@1234")document.getElementById('loginOverlay').style.display='none';
- else document.getElementById('loginError').innerText='❌ गलत यूजर आईडी या पासवर्ड!';
+if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
+function checkPin(){
+ const uid=document.getElementById('userIdInput').value.trim(),pin=document.getElementById('pinInput').value.trim();
+ if(uid==="9334952193"&&pin==="854204")document.getElementById('loginOverlay').style.display='none';
+ else document.getElementById('loginError').innerText='❌ गलत PIN!';
 }
-let cropper=null,currentActiveSide='',frontImageUrl='',backImageUrl='';
+let currentActiveSide='',frontImageUrl='',backImageUrl='',pdfDoc=null,currentPdfPage=1;
 const previewAdjust={front:{rotation:0,zoom:1},back:{rotation:0,zoom:1}};
+let perspectiveCanvas=null,perspectiveCtx=null,perspectiveCorners=[],perspectiveSource=null,activeCorner=-1,drawFrame=0,pointsPlaced=0,cropDrawing=false,cropStart=null;
 function changeMode(){
  const mode=document.getElementById('workMode').value;frontImageUrl='';backImageUrl='';
  previewAdjust.front={rotation:0,zoom:1};previewAdjust.back={rotation:0,zoom:1};
  document.getElementById('frontInput').value='';document.getElementById('backInput').value='';
  if(mode==='passbook'){
-  boxText('📖 Passbook Page 1','क्लिक करके पासबुक का पहला पेज चुनें','📖 Passbook Page 2','क्लिक करके पासबुक का दूसरा पेज चुनें');
+  boxText('📖 Passbook Page 1','क्लिक करके पासबुक का पहला पेज (फोटो या PDF) चुनें','📖 Passbook Page 2','क्लिक करके पासबुक का दूसरा पेज (फोटो या PDF) चुनें');
  }else if(mode==='passport'){
-  boxText('🛂 Passport Front / Page 1','क्लिक करके पासपोर्ट का मुख्य पेज चुनें','📄 Passport Back / Page 2','क्लिक करके पासपोर्ट का दूसरा पेज चुनें');
- }else boxText('📇 Front Side','क्लिक करके आधार/आईडी का फ्रंट फोटो चुनें','🔄 Back Side','क्लिक करके आधार/आईडी का बैक फोटो चुनें');
+  boxText('🛂 Passport Front / Page 1','क्लिक करके पासपोर्ट का मुख्य पेज (फोटो या PDF) चुनें','📄 Passport Back / Page 2','क्लिक करके पासपोर्ट का दूसरा पेज (फोटो या PDF) चुनें');
+ }else boxText('📇 Front Side','क्लिक करके आधार/आईडी का फ्रंट फोटो या PDF चुनें','🔄 Back Side','क्लिक करके आधार/आईडी का बैक फोटो या PDF चुनें');
  renderA4Preview();
 }
 function boxText(t1,d1,t2,d2){document.getElementById('box1Title').innerText=t1;document.getElementById('box1Desc').innerText=d1;document.getElementById('box2Title').innerText=t2;document.getElementById('box2Desc').innerText=d2;}
-function handleFileSelect(event,side){
- const file=event.target.files[0];if(!file)return;currentActiveSide=side;
- const reader=new FileReader();
- reader.onload=e=>{
-  const img=document.getElementById('sourceImage');img.src=e.target.result;
-  img.onload=()=>{
-   setPreset('natural');document.getElementById('editorSection').style.display='flex';
-   document.getElementById('editorSection').scrollIntoView({behavior:'smooth'});
-   document.getElementById('bottomConfirmBtn').style.display='inline-block';
-   document.getElementById('adjustTitle').innerText='✨ ADJUST SCAN - '+(side==='front'?'पहला हिस्सा (Front Side)':'दूसरा हिस्सा (Back Side)');
-   if(cropper)cropper.destroy();
-   cropper=new Cropper(img,{aspectRatio:NaN,viewMode:1,dragMode:'crop',autoCropArea:.85,restore:false,guides:true,center:true,highlight:true,cropBoxMovable:true,cropBoxResizable:true});
-   applyCSSFilterOnly();
-  };
- };reader.readAsDataURL(file);event.target.value='';
+function openSourceInEditor(dataUrl,side){
+ const img=document.getElementById('sourceImage');img.src=dataUrl;
+ img.onload=()=>{
+  setPreset('natural');document.getElementById('editorSection').style.display='flex';
+  document.getElementById('editorSection').scrollIntoView({behavior:'smooth'});
+  document.getElementById('bottomConfirmBtn').style.display='inline-block';
+  document.getElementById('adjustTitle').innerText='✨ PHOTOSHOP PERSPECTIVE CROP - '+(side==='front'?'पहला हिस्सा (Front Side)':'दूसरा हिस्सा (Back Side)');
+  initPerspectiveCrop(img);applyCSSFilterOnly();
+ };
 }
-function rotateImage(deg){if(cropper)cropper.rotate(deg);}
+function initPerspectiveCrop(img){
+ perspectiveSource=img;document.getElementById('sourceImage').style.display='none';
+ const holder=document.querySelector('.image-container');
+ if(!perspectiveCanvas){
+  perspectiveCanvas=document.createElement('canvas');
+  perspectiveCanvas.className='perspective-canvas';
+  perspectiveCanvas.setAttribute('aria-label','चार कोनों को खींचकर Perspective Crop करें');
+  holder.appendChild(perspectiveCanvas);
+  perspectiveCtx=perspectiveCanvas.getContext('2d');
+  perspectiveCanvas.addEventListener('pointerdown',startPerspectiveCorner);
+  perspectiveCanvas.addEventListener('pointermove',movePerspectiveCorner);
+  perspectiveCanvas.addEventListener('pointerup',endPerspectiveCorner);
+  perspectiveCanvas.addEventListener('pointercancel',endPerspectiveCorner);
+ }
+ perspectiveCanvas.style.display='block';
+ const scale=Math.min(1,1050/img.naturalWidth,760/img.naturalHeight);
+ perspectiveCanvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+ perspectiveCanvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+ perspectiveCorners=[];pointsPlaced=0;
+ updateCropPointStatus();
+ drawPerspectiveCrop();
+}
+function getCanvasPoint(e){
+ const r=perspectiveCanvas.getBoundingClientRect(),scale=Math.min(r.width/perspectiveCanvas.width,r.height/perspectiveCanvas.height);
+ const ox=(r.width-perspectiveCanvas.width*scale)/2,oy=(r.height-perspectiveCanvas.height*scale)/2;
+ return {x:(e.clientX-r.left-ox)/scale,y:(e.clientY-r.top-oy)/scale};
+}
+function updateCropPointStatus(){
+ const el=document.getElementById('cropPointStatus');
+ if(!el)return;
+ el.textContent=pointsPlaced<4?'फोटो पर दबाकर क्रॉप बॉक्स खींचें':'चारों गोल हैंडल खींचकर डॉक्यूमेंट के किनारों पर सेट करें, फिर Confirm Crop दबाएँ।';
+ el.style.color=pointsPlaced<4?'#fbbf24':'#86efac';
+}
+function resetPerspectiveCrop(){
+ perspectiveCorners=[];pointsPlaced=0;activeCorner=-1;cropDrawing=false;cropStart=null;perspectiveCanvas.style.cursor='crosshair';updateCropPointStatus();drawPerspectiveCrop();
+}
+function drawPerspectiveCrop(){
+ if(!perspectiveCanvas||!perspectiveSource)return;
+ const c=perspectiveCtx,w=perspectiveCanvas.width,h=perspectiveCanvas.height;
+ c.clearRect(0,0,w,h);c.drawImage(perspectiveSource,0,0,w,h);
+ if(perspectiveCorners.length){
+  c.save();c.fillStyle='rgba(0,0,0,.48)';c.fillRect(0,0,w,h);
+  if(perspectiveCorners.length===4){
+   c.beginPath();perspectiveCorners.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.closePath();c.clip();
+   c.clearRect(0,0,w,h);c.drawImage(perspectiveSource,0,0,w,h);
+  }
+  c.restore();
+  c.beginPath();perspectiveCorners.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));
+  if(perspectiveCorners.length===4)c.closePath();
+  c.lineWidth=Math.max(2,w/600);c.strokeStyle='#38bdf8';c.setLineDash([8,5]);c.stroke();c.setLineDash([]);
+ }
+ perspectiveCorners.forEach((p,i)=>{
+  const r=Math.max(12,w/65);c.beginPath();c.arc(p.x,p.y,r,0,Math.PI*2);c.fillStyle='#fff';c.fill();c.lineWidth=3;c.strokeStyle='#0284c7';c.stroke();
+  c.fillStyle='#0f172a';c.font=`bold ${Math.max(12,w/70)}px Arial`;c.textAlign='center';c.textBaseline='middle';c.fillText(String(i+1),p.x,p.y);
+ });
+}
+function startPerspectiveCorner(e){
+ const p=getCanvasPoint(e),w=perspectiveCanvas.width,h=perspectiveCanvas.height;
+ p.x=Math.max(0,Math.min(w,p.x));p.y=Math.max(0,Math.min(h,p.y));
+ e.preventDefault();
+ if(pointsPlaced!==4){
+  // User draws the crop area manually: press, drag, and release.
+  cropDrawing=true;cropStart=p;perspectiveCorners=[p,{x:p.x,y:p.y},{x:p.x,y:p.y},{x:p.x,y:p.y}];
+  pointsPlaced=4;activeCorner=-1;
+  perspectiveCanvas.setPointerCapture(e.pointerId);
+  updateCropPointStatus();drawPerspectiveCrop();return;
+ }
+ // Once drawn, each round handle can be dragged independently like Photoshop.
+ let best=Math.max(25,perspectiveCanvas.width/22);activeCorner=-1;
+ perspectiveCorners.forEach((q,i)=>{const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<best){best=d;activeCorner=i;}});
+ if(activeCorner>=0)perspectiveCanvas.setPointerCapture(e.pointerId);
+ else {
+  // Drag inside the selected area to move the whole crop outline.
+  if(pointInPolygon(p,perspectiveCorners)){
+   cropDrawing=true;cropStart=p;activeCorner=4;perspectiveCanvas.setPointerCapture(e.pointerId);
+  }
+ }
+}
+function pointInPolygon(p,poly){
+ let inside=false;
+ for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+  const a=poly[i],b=poly[j];
+  if(((a.y>p.y)!==(b.y>p.y))&&(p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y+0.00001)+a.x))inside=!inside;
+ }
+ return inside;
+}
+function movePerspectiveCorner(e){
+ if(!perspectiveCanvas)return;
+ const p=getCanvasPoint(e),w=perspectiveCanvas.width,h=perspectiveCanvas.height;
+ p.x=Math.max(0,Math.min(w,p.x));p.y=Math.max(0,Math.min(h,p.y));
+ if(cropDrawing&&cropStart){
+  if(activeCorner===4){
+   const dx=p.x-cropStart.x,dy=p.y-cropStart.y;
+   perspectiveCorners=perspectiveCorners.map(q=>({x:Math.max(0,Math.min(w,q.x+dx)),y:Math.max(0,Math.min(h,q.y+dy))}));
+   cropStart=p;
+  }else{
+   const x1=Math.min(cropStart.x,p.x),x2=Math.max(cropStart.x,p.x),y1=Math.min(cropStart.y,p.y),y2=Math.max(cropStart.y,p.y);
+   perspectiveCorners=[{x:x1,y:y1},{x:x2,y:y1},{x:x2,y:y2},{x:x1,y:y2}];
+  }
+ }else if(activeCorner>=0&&activeCorner<4){
+  perspectiveCorners[activeCorner]=p;
+ }else return;
+ if(!drawFrame)drawFrame=requestAnimationFrame(()=>{drawFrame=0;drawPerspectiveCrop();});
+}
+function endPerspectiveCorner(){
+ if(cropDrawing&&activeCorner!==4){
+  const xs=perspectiveCorners.map(p=>p.x),ys=perspectiveCorners.map(p=>p.y);
+  const width=Math.max(...xs)-Math.min(...xs),height=Math.max(...ys)-Math.min(...ys);
+  if(width<12||height<12){perspectiveCorners=[];pointsPlaced=0;updateCropPointStatus();}
+ }
+ cropDrawing=false;cropStart=null;activeCorner=-1;
+ if(pointsPlaced===4)perspectiveCanvas.style.cursor='move';
+ drawPerspectiveCrop();
+}
+function getPerspectiveOutput(){
+ if(!perspectiveSource||pointsPlaced!==4||perspectiveCorners.length!==4){alert('पहले फोटो पर डॉक्यूमेंट के चारों कोने चुनें।');return null;}
+ if(!window.cv||!cv.Mat||!cv.getPerspectiveTransform||!cv.warpPerspective){
+  alert('HD Crop इंजन लोड हो रहा है। इंटरनेट चालू रखें और कुछ सेकंड बाद फिर Confirm करें।');return null;
+ }
+ // Crop coordinates are mapped back to the ORIGINAL image pixels, never the small preview.
+ const ratioX=perspectiveSource.naturalWidth/perspectiveCanvas.width;
+ const ratioY=perspectiveSource.naturalHeight/perspectiveCanvas.height;
+ const pts=perspectiveCorners.map(p=>({x:p.x*ratioX,y:p.y*ratioY}));
+ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ const nativeW=Math.max(1,Math.round(Math.max(dist(pts[0],pts[1]),dist(pts[3],pts[2]))));
+ const nativeH=Math.max(1,Math.round(Math.max(dist(pts[0],pts[3]),dist(pts[1],pts[2]))));
+ // 4K long-edge output for small originals, capped at 2x to avoid fake extreme enlargement.
+ const factor=Math.min(2,Math.max(1,3840/Math.max(nativeW,nativeH)));
+ const outW=Math.max(1,Math.round(nativeW*factor)),outH=Math.max(1,Math.round(nativeH*factor));
+ let src=null,srcPts=null,dstPts=null,transform=null,dst=null;
+ try{
+  src=cv.imread(perspectiveSource);
+  srcPts=cv.matFromArray(4,1,cv.CV_32FC2,pts.flatMap(p=>[p.x,p.y]));
+  dstPts=cv.matFromArray(4,1,cv.CV_32FC2,[0,0,outW-1,0,outW-1,outH-1,0,outH-1]);
+  transform=cv.getPerspectiveTransform(srcPts,dstPts);dst=new cv.Mat();
+  cv.warpPerspective(src,dst,transform,new cv.Size(outW,outH),cv.INTER_LANCZOS4,cv.BORDER_REPLICATE,new cv.Scalar());
+  const output=document.createElement('canvas');cv.imshow(output,dst);return output;
+ }finally{
+  [src,srcPts,dstPts,transform,dst].forEach(m=>{if(m&&m.delete)m.delete();});
+ }
+}
+async function renderPdfPage(pageNum){
+ if(!pdfDoc)return;
+ currentPdfPage=Math.min(Math.max(1,pageNum),pdfDoc.numPages);
+ document.getElementById('pdfPageSelect').value=currentPdfPage;
+ const page=await pdfDoc.getPage(currentPdfPage);
+ const viewport=page.getViewport({scale:3.5});
+ const canvas=document.createElement('canvas');canvas.width=viewport.width;canvas.height=viewport.height;
+ await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+ openSourceInEditor(canvas.toDataURL('image/png'),currentActiveSide);
+}
+function changePdfPage(delta){if(pdfDoc)renderPdfPage(currentPdfPage+delta);}
+async function handleFileSelect(event,side){
+ const file=event.target.files[0];if(!file)return;currentActiveSide=side;
+ const isPdf=file.type==='application/pdf'||/\.pdf$/i.test(file.name);
+ if(isPdf){
+  if(!window.pdfjsLib){alert('PDF लोडर लोड नहीं हो पाया। इंटरनेट चेक करें या फोटो चुनें।');event.target.value='';return;}
+  try{
+   const buf=await file.arrayBuffer();
+   pdfDoc=await pdfjsLib.getDocument({data:buf}).promise;
+   const sel=document.getElementById('pdfPageSelect');sel.innerHTML='';
+   for(let i=1;i<=pdfDoc.numPages;i++){const opt=document.createElement('option');opt.value=i;opt.textContent=`पेज ${i} / ${pdfDoc.numPages}`;sel.appendChild(opt);}
+   document.getElementById('pdfPageBar').style.display='flex';
+   await renderPdfPage(1);
+  }catch(err){alert('PDF नहीं खुल पाई। कृपया दूसरी PDF या फोटो चुनें।');}
+  event.target.value='';return;
+ }
+ pdfDoc=null;document.getElementById('pdfPageBar').style.display='none';
+ const reader=new FileReader();
+ reader.onload=e=>openSourceInEditor(e.target.result,side);
+ reader.readAsDataURL(file);event.target.value='';
+}
+function rotateImage(deg){
+ if(!perspectiveSource)return;
+ const img=perspectiveSource,work=document.createElement('canvas'),ctx=work.getContext('2d'),swap=Math.abs(deg)%180===90;
+ work.width=swap?img.naturalHeight:img.naturalWidth;work.height=swap?img.naturalWidth:img.naturalHeight;
+ ctx.translate(work.width/2,work.height/2);ctx.rotate(deg*Math.PI/180);ctx.drawImage(img,-img.naturalWidth/2,-img.naturalHeight/2);
+ const rotated=new Image();rotated.onload=()=>{perspectiveSource=rotated;initPerspectiveCrop(rotated);};rotated.src=work.toDataURL('image/png');
+}
 function resetToneValues(){[['brightnessRange','brightVal'],['contrastRange','contrastVal'],['satRange','satVal'],['warmRange','warmVal'],['sharpRange','sharpVal']].forEach(([a,b])=>{document.getElementById(a).value=0;document.getElementById(b).innerText=0;});}
 function resetTone(){resetToneValues();applyCSSFilterOnly();}
 function setPreset(type){
@@ -194,31 +391,31 @@ function applyCSSFilterOnly(){
  const b=+brightnessRange.value,c=+contrastRange.value,s=+satRange.value;
  brightVal.innerText=b;contrastVal.innerText=c;satVal.innerText=s;warmVal.innerText=warmRange.value;sharpVal.innerText=sharpRange.value;
  const f=`brightness(${100+b*1.5}%) contrast(${100+c*1.5}%) saturate(${100+s*2}%)`;
- document.querySelectorAll('.cropper-view-box img,.cropper-canvas img').forEach(img=>img.style.filter=f);
+ if(perspectiveCanvas)perspectiveCanvas.style.filter=f;
+ const source=document.getElementById('sourceImage');if(source)source.style.filter='';
 }
-function closeEditor(){editorSection.style.display='none';bottomConfirmBtn.style.display='none';if(cropper){cropper.destroy();cropper=null;}}
+function closeEditor(){editorSection.style.display='none';bottomConfirmBtn.style.display='none';pdfPageBar.style.display='none';pdfDoc=null;if(perspectiveCanvas)perspectiveCanvas.style.display='none';sourceImage.style.display='none';}
 function confirmCrop(){
- if(!cropper)return;
- const canvas=cropper.getCroppedCanvas({width:4000,imageSmoothingEnabled:true,imageSmoothingQuality:'high'});
+ if(!perspectiveSource)return;
+ const canvas=getPerspectiveOutput();
  if(!canvas)return;
  const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;
  const ctx=out.getContext('2d'),b=+brightnessRange.value,c=+contrastRange.value,s=+satRange.value;
  ctx.filter=`brightness(${100+b*1.5}%) contrast(${100+c*1.5}%) saturate(${100+s*2}%)`;ctx.drawImage(canvas,0,0);
- const url=out.toDataURL('image/jpeg',.98);
+ const url=out.toDataURL('image/png');
  if(currentActiveSide==='front'){frontImageUrl=url;frontCardBox.style.borderColor='#22c55e';alert('✅ पहला हिस्सा तैयार हो गया!');}
  else{backImageUrl=url;backCardBox.style.borderColor='#22c55e';alert('✅ दूसरा हिस्सा तैयार हो गया!');}
  previewAdjust[currentActiveSide]={rotation:0,zoom:1};closeEditor();renderA4Preview();
 }
 function getPreviewSide(){let side=previewTarget.value;if(side==='front'&&!frontImageUrl&&backImageUrl)side='back';if(side==='back'&&!backImageUrl&&frontImageUrl)side='front';previewTarget.value=side;return side;}
-function adjustPreviewRotation(deg){const side=getPreviewSide();if(!(side==='front'?frontImageUrl:backImageUrl)){alert('पहले इस साइड का फोटो अपलोड करें।');return;}previewAdjust[side].rotation=(previewAdjust[side].rotation+deg+360)%360;renderA4Preview();}
-function adjustPreviewZoom(delta){const side=getPreviewSide();if(!(side==='front'?frontImageUrl:backImageUrl)){alert('पहले इस साइड का फोटो अपलोड करें।');return;}previewAdjust[side].zoom=Math.min(2.5,Math.max(.2,+(previewAdjust[side].zoom+delta).toFixed(2)));renderA4Preview();}
-function resetPreviewAdjust(){const side=getPreviewSide();if(!(side==='front'?frontImageUrl:backImageUrl)){alert('पहले इस साइड का फोटो अपलोड करें।');return;}previewAdjust[side]={rotation:0,zoom:1};renderA4Preview();}
+function adjustPreviewRotation(deg){const side=getPreviewSide();if(!(side==='front'?frontImageUrl:backImageUrl)){alert('पहले इस साइड का फोटो या PDF अपलोड करें।');return;}previewAdjust[side].rotation=(previewAdjust[side].rotation+deg+360)%360;renderA4Preview();}
+function adjustPreviewZoom(delta){const side=getPreviewSide();if(!(side==='front'?frontImageUrl:backImageUrl)){alert('पहले इस साइड का फोटो या PDF अपलोड करें।');return;}previewAdjust[side].zoom=Math.min(2.5,Math.max(.2,+(previewAdjust[side].zoom+delta).toFixed(2)));renderA4Preview();}
+function resetPreviewAdjust(){const side=getPreviewSide();if(!(side==='front'?frontImageUrl:backImageUrl)){alert('पहले इस साइड का फोटो या PDF अपलोड करें।');return;}previewAdjust[side]={rotation:0,zoom:1};renderA4Preview();}
 function removeCard(side){if(side==='front'){frontImageUrl='';frontCardBox.style.borderColor='#475569';}else{backImageUrl='';backCardBox.style.borderColor='#475569';}renderA4Preview();}
 function createPreviewItem(side,url,mode,top,label){
  const div=document.createElement('div');div.className=mode==='passbook'?'item-passbook':'item-card';div.style.top=top;div.style.left='12mm';
  const img=document.createElement('img');img.src=url;img.alt=label;
  const a=previewAdjust[side],rot=((a.rotation%360)+360)%360,odd=rot%180!==0;
- // Rotated image's pre-rotation box is swapped so its visible bounds stay inside the crop frame.
  img.style.width=odd?'auto':'100%';img.style.height=odd?'100%':'100%';
  if(odd){img.style.width='auto';img.style.height='100%';img.style.maxWidth='100%';img.style.maxHeight='100%';}
  img.style.transform=`rotate(${rot}deg) scale(${a.zoom})`;
@@ -231,7 +428,7 @@ function createPreviewItem(side,url,mode,top,label){
 }
 function renderA4Preview(){
  const page=document.getElementById('a4Page'),mode=workMode.value;page.innerHTML='';
- if(!frontImageUrl&&!backImageUrl){page.innerHTML='<p style="color:#888;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:15px">कृपया ऊपर से फोटो अपलोड करें...</p>';return;}
+ if(!frontImageUrl&&!backImageUrl){page.innerHTML='<p style="color:#888;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:15px">कृपया ऊपर से फोटो या PDF अपलोड करें...</p>';return;}
  if(frontImageUrl)page.appendChild(createPreviewItem('front',frontImageUrl,mode,'20mm',mode==='passbook'?'PAGE 1':mode==='passport'?'PASSPORT 1':'FRONT'));
  if(backImageUrl)page.appendChild(createPreviewItem('back',backImageUrl,mode,mode==='passbook'?'150mm':'85mm',mode==='passbook'?'PAGE 2':mode==='passport'?'PASSPORT 2':'BACK'));
 }
@@ -257,14 +454,13 @@ function startCornerResize(e,el,handle){
 }
 async function autoTrimPreview(){
  const side=getPreviewSide(),url=side==='front'?frontImageUrl:backImageUrl;
- if(!url){alert('पहले जिस फोटो की कटिंग करनी है, उसे चुनें और अपलोड करें।');return;}
+ if(!url){alert('पहले जिस फोटो या PDF की कटिंग करनी है, उसे चुनें और अपलोड करें।');return;}
  try{
   const img=new Image();img.src=url;await img.decode();
   const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
   const cx=c.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0);
   const data=cx.getImageData(0,0,c.width,c.height).data;
   let minX=c.width,minY=c.height,maxX=-1,maxY=-1;
-  // Treat near-white paper/background as empty; keep printed text, borders and handwriting.
   for(let y=0;y<c.height;y+=2){for(let x=0;x<c.width;x+=2){const i=(y*c.width+x)*4,r=data[i],g=data[i+1],b=data[i+2];
    const isInk=(Math.min(r,g,b)<242)||(Math.max(r,g,b)-Math.min(r,g,b)>18);
    if(isInk){if(x<minX)minX=x;if(y<minY)minY=y;if(x>maxX)maxX=x;if(y>maxY)maxY=y;}
@@ -282,7 +478,7 @@ async function autoTrimPreview(){
 function makeDraggable(el){
  let sx=0,sy=0,startX=0,startY=0;
  el.addEventListener('pointerdown',e=>{
-  if(e.target.closest('button'))return;
+  if(e.target.closest('button')||e.target.classList.contains('corner-handle'))return;
   const r=el.getBoundingClientRect(),isResize=e.clientX>r.right-18&&e.clientY>r.bottom-18;
   if(isResize)return;
   e.preventDefault();sx=e.clientX;sy=e.clientY;startX=el.offsetLeft;startY=el.offsetTop;el.setPointerCapture(e.pointerId);
